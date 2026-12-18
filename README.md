@@ -16,6 +16,8 @@ The full text with examples: [`resources/boost/guidelines/core.md`](resources/bo
 | `resources/boost/guidelines/core.md` | Rules for AI assistants (Claude Code and others), the single source |
 | `pint.json` | Shared Laravel Pint configuration |
 | `eslint/index.js` | ESLint configuration: identifiers and comments must be English |
+| `prettier/index.js` | Shared Prettier configuration for JavaScript, TypeScript, CSS, JSON and Markdown |
+| `.editorconfig` | Editor defaults (indentation, line endings); copy it into the project root |
 | `dictionaries/terms.txt` | Terms allowed in every project although they are not English words |
 
 ## Laravel projects
@@ -60,6 +62,24 @@ export default [
 
 TypeScript, Astro or Vue projects additionally need the matching ESLint parser.
 
+### Formatting with Prettier
+
+```bash
+npm install --save-dev prettier
+```
+
+`package.json`:
+
+```json
+"prettier": "@optimates/coding-standards/prettier"
+```
+
+Then `npx prettier --check .` in CI and `npx prettier --write .` locally. Astro projects additionally need `prettier-plugin-astro`. A project may override single options, for example a different `tabWidth`, in its own `prettier.config.js` that spreads the shared configuration.
+
+### EditorConfig
+
+EditorConfig cannot load a file from a package. Copy `.editorconfig` from this repository into the project root.
+
 To include the rules for Claude Code, add this to the project's `CLAUDE.md`:
 
 ```md
@@ -72,4 +92,4 @@ No linter can tell whether a comment merely narrates the code. That is left to t
 
 ## Status
 
-First draft. The ESLint rule is tested against the samples in `test/` (`npm test`). Not yet tried in a project: the pickup by Laravel Boost and installing from this repository via Composer and npm.
+First draft. The ESLint rule is tested against the samples in `test/` (`npm test`). The Prettier configuration loads and formats, but no project uses it yet; adopting it means one large formatting commit per project. Not yet tried in a project: the pickup by Laravel Boost and installing from this repository via Composer and npm.

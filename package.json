@@ -1,24 +1,38 @@
 {
     "name": "@optimates/coding-standards",
     "version": "0.1.0",
-    "description": "Shared coding rules of Optimates GmbH: AI guidelines and an ESLint configuration that keeps identifiers and comments English.",
+    "description": "Shared coding rules of Optimates GmbH: AI guidelines, ESLint rule for English code, Prettier configuration.",
     "license": "UNLICENSED",
     "type": "module",
     "exports": {
         "./eslint": "./eslint/index.js",
+        "./prettier": "./prettier/index.js",
         "./guidelines": "./resources/boost/guidelines/core.md"
     },
-    "files": ["eslint", "dictionaries", "resources"],
+    "files": [
+        "eslint",
+        "prettier",
+        "dictionaries",
+        "resources",
+        ".editorconfig"
+    ],
     "peerDependencies": {
-        "eslint": ">=9"
+        "eslint": ">=9",
+        "prettier": ">=3"
     },
     "dependencies": {
         "@cspell/eslint-plugin": "^9.0.0"
     },
     "devDependencies": {
-        "eslint": "^9.0.0"
+        "eslint": "^9.0.0",
+        "prettier": "^3.0.0"
     },
     "scripts": {
         "test": "node test/run.js"
+    },
+    "peerDependenciesMeta": {
+        "prettier": {
+            "optional": true
+        }
     }
 }

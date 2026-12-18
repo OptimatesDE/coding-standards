@@ -3,7 +3,11 @@
     "rules": {
         "ordered_imports": {
             "sort_algorithm": "alpha",
-            "imports_order": ["const", "class", "function"]
+            "imports_order": [
+                "const",
+                "class",
+                "function"
+            ]
         },
         "no_unused_imports": true,
         "single_line_empty_body": true,
@@ -38,6 +42,7 @@
                 "while",
                 "switch"
             ]
-        }
+        },
+        "no_empty_comment": true
     }
 }
