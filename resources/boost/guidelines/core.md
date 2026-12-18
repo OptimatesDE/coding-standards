@@ -1,54 +1,54 @@
 # Optimates Coding Standards
 
-Diese Regeln gelten in jedem Projekt, das dieses Paket einbindet, für jede Sprache.
+These rules apply to every project that includes this package, in every language.
 
-## Code ist englisch, deutsch ist nur, was der Nutzer sieht
+## Code is English, only what the user sees may be German
 
-- Englisch: Variablen, Funktionen, Methoden, Klassen, Typen, Props, Konstanten, Enum-Cases, Datenbank-Spalten, Dateinamen von Code, `data-*`-Attribute, CSS-Klassen, Routen-Namen, URL-Pfade, Schlüssel in JSON- und Konfigurationsdateien, Kommentare und PHPDoc/JSDoc.
-- Deutsch: nur sichtbare Texte. Labels, Überschriften, Buttons, Tooltips, Meldungen, Validierungstexte, Mail- und Seiteninhalte.
-- Im Zweifel: Sieht es ein Nutzer, ist es deutsch. Steht es im Code, ist es englisch.
-- Eigennamen und Fachbegriffe ohne englisches Wort bleiben, wie sie sind (z. B. ein Produktname).
+- English: variables, functions, methods, classes, types, props, constants, enum cases, database columns, file names of code, `data-*` attributes, CSS classes, route names, URL paths, keys in JSON and configuration files, comments and PHPDoc/JSDoc.
+- German: visible text only. Labels, headings, buttons, tooltips, messages, validation texts, mail and page content.
+- When in doubt: if a user sees it, it is German. If it lives in the code, it is English.
+- Proper names and domain terms without an English word stay as they are (e.g. a product name).
 
 ```ts
-// Falsch
+// Wrong
 const istWeiterleitung = ziel !== null;
 function alleTermineFest(termine: Termin[]) {}
 
-// Richtig
+// Right
 const isRedirect = target !== null;
 function allDatesFixed(dates: EventDate[]) {}
 const label = 'Termin wählen';
 ```
 
-## Keine Kommentare, die den Code nacherzählen
+## No comments that narrate the code
 
-Ein Kommentar steht nur dort, wo der Code etwas nicht zeigt: eine Fachregel, einen Grund, einen Workaround, eine Falle. Ein kurzer Satz, englisch.
+A comment belongs only where the code does not show something: a business rule, a reason, a workaround, a trap. One short sentence, in English.
 
-Nicht schreiben:
+Do not write:
 
-- Kommentare, die sagen, was die nächste Zeile oder die nächsten Zeilen tun.
-- Kommentare, die den Namen einer Funktion, Konstante, eines Felds oder Typs wiederholen.
-- Abschnittsüberschriften über gleichartigen Zeilen (Routen, Props, Spalten, Imports).
-- Denselben Kommentar an zwei Stellen (z. B. im Controller und am Typ im Frontend).
-- Ticketnummern ohne Erklärung. Sie gehören in Commit und Pull Request; im Code nur, wenn sie einen Workaround begründen.
-- Docblocks, die nur die Signatur wiederholen. Typen stehen in der Signatur.
+- Comments that say what the next line or the next lines do.
+- Comments that repeat the name of a function, constant, field or type.
+- Section headings above lines of the same kind (routes, props, columns, imports).
+- The same comment in two places (e.g. in the controller and on the frontend type).
+- Ticket numbers without an explanation. They belong in the commit and the pull request; in code only when they justify a workaround.
+- Docblocks that only repeat the signature. Types live in the signature.
 
 ```php
-// Weg: erzählt die nächste Zeile nach
+// Remove: narrates the next line
 // Load the user's views.
 $views = TicketView::where('user_id', $user->id)->get();
 
-// Weg: wiederholt den Namen
+// Remove: repeats the name
 /** The view open on the board. */
 function currentView(): ?TicketView {}
 
-// Bleibt: nennt eine Regel, die der Code nicht zeigt
+// Keep: states a rule the code does not show
 // Without an own due date the project deadline counts.
 ->orWhere(fn (Builder $query) => $query->whereNull('due_at')->whereHas('project', ...))
 
-// Bleibt: begründet einen Workaround
+// Keep: justifies a workaround
 // No native link drag: it would swallow the mouse moves the sort library needs.
 <Link draggable={false} />
 ```
 
-Vor dem Abschluss einer Änderung jeden neuen Kommentar prüfen: Würde ein Leser ohne ihn etwas Falsches annehmen? Wenn nein, löschen. Lässt sich der Kommentar durch einen besseren Namen ersetzen, den Namen ändern.
+Before finishing a change, check every new comment: would a reader assume something wrong without it? If not, delete it. If a better name can replace the comment, change the name.

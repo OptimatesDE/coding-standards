@@ -1,24 +1,24 @@
 # Optimates Coding Standards
 
-Gemeinsame Code-Regeln der Optimates GmbH für alle Projekte, an einer Stelle gepflegt.
+Shared coding rules of Optimates GmbH for all projects, maintained in one place.
 
-Zwei Regeln stehen im Mittelpunkt:
+Two rules are at the core:
 
-1. **Code ist englisch.** Deutsch ist nur, was der Nutzer sieht.
-2. **Keine Kommentare, die den Code nacherzählen.**
+1. **Code is English.** Only what the user sees may be German.
+2. **No comments that narrate the code.**
 
-Der vollständige Text mit Beispielen: [`resources/boost/guidelines/core.md`](resources/boost/guidelines/core.md).
+The full text with examples: [`resources/boost/guidelines/core.md`](resources/boost/guidelines/core.md).
 
-## Inhalt
+## Contents
 
-| Datei | Wofür |
+| File | Purpose |
 |---|---|
-| `resources/boost/guidelines/core.md` | Regeltext für KI-Assistenten (Claude Code u. a.), einzige Quelle |
-| `pint.json` | Gemeinsame Laravel-Pint-Konfiguration |
-| `eslint/index.js` | ESLint-Konfiguration: Bezeichner und Kommentare müssen englisch sein |
-| `dictionaries/terms.txt` | Begriffe, die in jedem Projekt erlaubt sind, obwohl sie kein englisches Wort sind |
+| `resources/boost/guidelines/core.md` | Rules for AI assistants (Claude Code and others), the single source |
+| `pint.json` | Shared Laravel Pint configuration |
+| `eslint/index.js` | ESLint configuration: identifiers and comments must be English |
+| `dictionaries/terms.txt` | Terms allowed in every project although they are not English words |
 
-## Laravel-Projekte
+## Laravel projects
 
 ```bash
 composer config repositories.optimates-coding-standards vcs https://github.com/OptimatesDE/coding-standards
@@ -26,7 +26,7 @@ composer require --dev optimates/coding-standards:dev-main
 php artisan boost:update
 ```
 
-[Laravel Boost](https://laravel.com/docs/boost) übernimmt den Regeltext aus `resources/boost/guidelines/` in die Regel-Dateien des Projekts. Damit er aktuell bleibt:
+[Laravel Boost](https://laravel.com/docs/boost) copies the rules from `resources/boost/guidelines/` into the project's rule files. To keep them current:
 
 ```json
 "scripts": {
@@ -34,13 +34,13 @@ php artisan boost:update
 }
 ```
 
-Pint mit der gemeinsamen Konfiguration:
+Pint with the shared configuration:
 
 ```bash
 vendor/bin/pint --config vendor/optimates/coding-standards/pint.json
 ```
 
-## JavaScript- und TypeScript-Projekte
+## JavaScript and TypeScript projects
 
 ```bash
 npm install --save-dev github:OptimatesDE/coding-standards eslint
@@ -56,20 +56,20 @@ export default [
 ];
 ```
 
-`words` nimmt Begriffe des Projekts auf, die kein englisches Wort sind (Kundennamen, interne Systeme). Geprüft werden Bezeichner und Kommentare. Texte in Anführungszeichen, Template-Strings und JSX-Text bleiben ungeprüft, sie dürfen deutsch sein.
+`words` takes project terms that are not English words (customer names, internal systems). Identifiers and comments are checked. Quoted strings, template strings and JSX text are not checked, so they may be German.
 
-Für TypeScript, Astro oder Vue braucht das Projekt zusätzlich den passenden ESLint-Parser.
+TypeScript, Astro or Vue projects additionally need the matching ESLint parser.
 
-Regeltext für Claude Code einbinden, in der `CLAUDE.md` des Projekts:
+To include the rules for Claude Code, add this to the project's `CLAUDE.md`:
 
 ```md
 @node_modules/@optimates/coding-standards/resources/boost/guidelines/core.md
 ```
 
-## Was sich nicht automatisch prüfen lässt
+## What cannot be checked automatically
 
-Ob ein Kommentar nur nacherzählt, erkennt kein Linter. Das regeln der Regeltext und das Review.
+No linter can tell whether a comment merely narrates the code. That is left to the rules and to code review.
 
-## Stand
+## Status
 
-Erster Entwurf. Getestet ist die ESLint-Regel an den Beispielen in `test/` (`npm test`). Noch nicht in einem Projekt eingebunden: die Übernahme durch Laravel Boost und die Installation per Composer und npm aus diesem Repository.
+First draft. The ESLint rule is tested against the samples in `test/` (`npm test`). Not yet tried in a project: the pickup by Laravel Boost and installing from this repository via Composer and npm.
