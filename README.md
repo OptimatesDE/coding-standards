@@ -123,7 +123,7 @@ Works for Astro, React, Vue and plain Node projects. Requires ESLint 9 or newer.
 ## Updating
 
 - PHP: `composer update optimates-de/coding-standards`
-- JavaScript: `npm update @optimates-de/coding-standards`, then commit the changed `.ai/coding-standards.md`
+- JavaScript: `npm update @optimates-de/coding-standards`, then `npm install` (an update alone does not always run `postinstall`, with pnpm it does not) and commit the changed `.ai/coding-standards.md`
 
 ## What cannot be checked automatically
 
