@@ -4,12 +4,16 @@
     "description": "Shared coding rules of Optimates GmbH: AI guidelines, ESLint rule for English code, Prettier configuration.",
     "license": "MIT",
     "type": "module",
+    "bin": {
+        "coding-standards": "./bin/coding-standards.js"
+    },
     "exports": {
         "./eslint": "./eslint/index.js",
         "./prettier": "./prettier/index.js",
         "./guidelines": "./resources/boost/guidelines/core.md"
     },
     "files": [
+        "bin",
         "eslint",
         "prettier",
         "dictionaries",

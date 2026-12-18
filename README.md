@@ -21,6 +21,7 @@ The full text with examples: [`resources/boost/guidelines/core.md`](resources/bo
 | `prettier/index.js` | Shared Prettier configuration for JavaScript, TypeScript, CSS, JSON and Markdown |
 | `.editorconfig` | Editor defaults (indentation, line endings); copy it into the project root |
 | `dictionaries/terms.txt` | Terms allowed in every project although they are not English words |
+| `bin/coding-standards.js` | Copies the rules into a project (`sync`) and verifies the copy (`check`) |
 
 ## Setup: PHP projects (Laravel)
 
@@ -91,10 +92,19 @@ Works for Astro, React, Vue and plain Node projects. Requires ESLint 9 or newer.
 
     Astro projects additionally need `prettier-plugin-astro`. To override single options, create a `prettier.config.js` that spreads the shared configuration instead.
 
-4. **Load the rules for AI assistants.** Add this line to the project's `CLAUDE.md`:
+4. **Load the rules for AI assistants.** The rules are copied into the repository, so they are present in every checkout, also where nothing is installed (code review in CI, cloud sessions). Add these scripts to `package.json`:
+
+    ```json
+    "scripts": {
+        "postinstall": "coding-standards sync .ai/coding-standards.md",
+        "check:coding-standards": "coding-standards check .ai/coding-standards.md"
+    }
+    ```
+
+    `postinstall` rewrites the copy on every install and update; commit the file whenever it changes. Run `check:coding-standards` in CI, it fails when the committed copy is stale or was edited by hand. Then add this line to the project's `CLAUDE.md`:
 
     ```md
-    @node_modules/@optimates-de/coding-standards/resources/boost/guidelines/core.md
+    @.ai/coding-standards.md
     ```
 
 5. **Copy the EditorConfig.**
@@ -113,7 +123,7 @@ Works for Astro, React, Vue and plain Node projects. Requires ESLint 9 or newer.
 ## Updating
 
 - PHP: `composer update optimates-de/coding-standards`
-- JavaScript: `npm update @optimates-de/coding-standards`
+- JavaScript: `npm update @optimates-de/coding-standards`, then commit the changed `.ai/coding-standards.md`
 
 ## What cannot be checked automatically
 
