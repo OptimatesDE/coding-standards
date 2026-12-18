@@ -25,7 +25,11 @@
         "prettier": ">=3"
     },
     "dependencies": {
-        "@cspell/eslint-plugin": "^9.0.0"
+        "@cspell/eslint-plugin": "^9.0.0",
+        "@eslint/css": "^2.0.1",
+        "cspell-lib": "^9.8.0",
+        "synckit": "^0.11.13",
+        "tailwind-csstree": "^0.4.4"
     },
     "devDependencies": {
         "eslint": "^9.0.0",

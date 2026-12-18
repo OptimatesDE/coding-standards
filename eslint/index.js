@@ -1,10 +1,8 @@
-import { readFileSync } from 'node:fs';
 import cspellPlugin from '@cspell/eslint-plugin';
+import { englishCss } from './css.js';
+import { sharedTerms } from './terms.js';
 
-const sharedTerms = readFileSync(new URL('../dictionaries/terms.txt', import.meta.url), 'utf8')
-    .split('\n')
-    .map((line) => line.trim())
-    .filter((line) => line !== '' && !line.startsWith('#'));
+export { englishCss };
 
 /**
  * Identifiers and comments must be English; visible texts (strings, templates, JSX text) are not checked.
@@ -33,4 +31,4 @@ export function englishCode({ words = [] } = {}) {
     };
 }
 
-export default [englishCode()];
+export default [englishCode(), englishCss()];
