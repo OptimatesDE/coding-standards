@@ -52,7 +52,7 @@ npm install --save-dev github:OptimatesDE/coding-standards eslint
 import { englishCode } from '@optimates/coding-standards/eslint';
 
 export default [
-    englishCode({ words: ['braintrust'] }),
+    englishCode({ words: ['acme'] }),
 ];
 ```
 
