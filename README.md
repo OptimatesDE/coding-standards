@@ -1,6 +1,6 @@
 # Optimates Coding Standards
 
-Shared coding rules of Optimates GmbH for all projects, maintained in one place.
+Shared coding rules of [Optimates GmbH](https://www.optimates.de/?utm_source=github&utm_medium=readme&utm_campaign=coding-standards) for all projects, maintained in one place.
 
 Two rules are at the core:
 
