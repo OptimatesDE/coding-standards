@@ -24,7 +24,7 @@ export function englishCode({ words = [] } = {}) {
                     checkJSXText: false,
                     ignoreImports: true,
                     ignoreImportProperties: true,
-                    cspell: { language: 'en', words: [...sharedTerms, ...words] },
+                    cspell: { language: 'en,en-GB', words: [...sharedTerms, ...words] },
                 },
             ],
         },

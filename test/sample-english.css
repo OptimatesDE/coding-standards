@@ -8,3 +8,8 @@
     font-family: 'PolySans', sans-serif;
     @apply rounded-lg;
 }
+
+/* British spelling: colour of the organisation badge. */
+.organisation-badge {
+    color: grey;
+}

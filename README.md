@@ -86,7 +86,7 @@ Works for Astro, React, Vue and plain Node projects. Requires ESLint 9 or newer.
     ];
     ```
 
-    `words` takes project terms that are not English words (customer names, internal systems). Identifiers and comments are checked. Quoted strings, template strings and JSX text are not checked, so they may be German. TypeScript, Astro or Vue projects additionally need the matching ESLint parser.
+    `words` takes project terms that are not English words (customer names, internal systems). Identifiers and comments are checked. Quoted strings, template strings and JSX text are not checked, so they may be German. American and British spelling are both accepted (`organization` and `organisation`). TypeScript, Astro or Vue projects additionally need the matching ESLint parser.
 
     `englishCss` checks all `*.css` files: comments, class and id selectors, custom properties. It understands Tailwind 4 (`@apply`, `@theme`, `@custom-variant`). Restrict `englishCode` to script files as above, so it does not run on CSS.
 
