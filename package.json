@@ -1,0 +1,24 @@
+{
+    "name": "@optimates/coding-standards",
+    "version": "0.1.0",
+    "description": "Shared coding rules of Optimates GmbH: AI guidelines and an ESLint configuration that keeps identifiers and comments English.",
+    "license": "UNLICENSED",
+    "type": "module",
+    "exports": {
+        "./eslint": "./eslint/index.js",
+        "./guidelines": "./resources/boost/guidelines/core.md"
+    },
+    "files": ["eslint", "dictionaries", "resources"],
+    "peerDependencies": {
+        "eslint": ">=9"
+    },
+    "dependencies": {
+        "@cspell/eslint-plugin": "^9.0.0"
+    },
+    "devDependencies": {
+        "eslint": "^9.0.0"
+    },
+    "scripts": {
+        "test": "node test/run.js"
+    }
+}

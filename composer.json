@@ -1,0 +1,8 @@
+{
+    "name": "optimates/coding-standards",
+    "description": "Shared coding rules of Optimates GmbH: AI guidelines for Laravel Boost and a shared Pint configuration.",
+    "type": "library",
+    "require": {
+        "php": "^8.3"
+    }
+}

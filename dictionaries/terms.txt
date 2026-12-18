@@ -1,0 +1,10 @@
+# Terms that are no English words but allowed in identifiers and comments of every project.
+# Customer names and internal systems belong in the project: englishCode({ words: [...] }).
+optimates
+laravel
+filament
+inertia
+livewire
+astro
+tailwind
+shadcn
