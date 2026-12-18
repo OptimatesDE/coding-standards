@@ -1,5 +1,5 @@
 {
-    "name": "@optimates/coding-standards",
+    "name": "@optimates-de/coding-standards",
     "version": "0.1.0",
     "description": "Shared coding rules of Optimates GmbH: AI guidelines, ESLint rule for English code, Prettier configuration.",
     "license": "MIT",

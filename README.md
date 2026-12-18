@@ -74,7 +74,7 @@ Works for Astro, React, Vue and plain Node projects. Requires ESLint 9 or newer.
 2. **Check that code is English.** Create or extend `eslint.config.js`:
 
     ```js
-    import { englishCode } from '@optimates/coding-standards/eslint';
+    import { englishCode } from '@optimates-de/coding-standards/eslint';
 
     export default [
         englishCode({ words: ['acme'] }),
@@ -86,7 +86,7 @@ Works for Astro, React, Vue and plain Node projects. Requires ESLint 9 or newer.
 3. **Format with the shared Prettier configuration.** Add this to `package.json`:
 
     ```json
-    "prettier": "@optimates/coding-standards/prettier"
+    "prettier": "@optimates-de/coding-standards/prettier"
     ```
 
     Astro projects additionally need `prettier-plugin-astro`. To override single options, create a `prettier.config.js` that spreads the shared configuration instead.
@@ -94,13 +94,13 @@ Works for Astro, React, Vue and plain Node projects. Requires ESLint 9 or newer.
 4. **Load the rules for AI assistants.** Add this line to the project's `CLAUDE.md`:
 
     ```md
-    @node_modules/@optimates/coding-standards/resources/boost/guidelines/core.md
+    @node_modules/@optimates-de/coding-standards/resources/boost/guidelines/core.md
     ```
 
 5. **Copy the EditorConfig.**
 
     ```bash
-    cp node_modules/@optimates/coding-standards/.editorconfig .editorconfig
+    cp node_modules/@optimates-de/coding-standards/.editorconfig .editorconfig
     ```
 
 6. **Run both checks in CI.**
@@ -113,7 +113,7 @@ Works for Astro, React, Vue and plain Node projects. Requires ESLint 9 or newer.
 ## Updating
 
 - PHP: `composer update optimates-de/coding-standards`
-- JavaScript: `npm update @optimates/coding-standards`
+- JavaScript: `npm update @optimates-de/coding-standards`
 
 ## What cannot be checked automatically
 
