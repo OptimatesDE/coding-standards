@@ -30,7 +30,7 @@ Requires [Laravel Boost](https://laravel.com/docs/boost) for the AI rules and La
 
     ```bash
     composer config repositories.optimates-coding-standards vcs https://github.com/OptimatesDE/coding-standards
-    composer require --dev optimates/coding-standards:dev-main
+    composer require --dev optimates-de/coding-standards:dev-main
     ```
 
 2. **Load the rules for AI assistants.** Boost copies them from `resources/boost/guidelines/` into the project's rule files (`CLAUDE.md`, `AGENTS.md`).
@@ -50,13 +50,13 @@ Requires [Laravel Boost](https://laravel.com/docs/boost) for the AI rules and La
 4. **Format with the shared Pint configuration.** Delete the project's own `pint.json` and run Pint with the shared file, locally and in CI:
 
     ```bash
-    vendor/bin/pint --config vendor/optimates/coding-standards/pint.json
+    vendor/bin/pint --config vendor/optimates-de/coding-standards/pint.json
     ```
 
 5. **Copy the EditorConfig.**
 
     ```bash
-    cp vendor/optimates/coding-standards/.editorconfig .editorconfig
+    cp vendor/optimates-de/coding-standards/.editorconfig .editorconfig
     ```
 
 6. **Frontend code in the same project** (React, Vue, TypeScript): continue with the JavaScript setup below.
@@ -112,7 +112,7 @@ Works for Astro, React, Vue and plain Node projects. Requires ESLint 9 or newer.
 
 ## Updating
 
-- PHP: `composer update optimates/coding-standards`
+- PHP: `composer update optimates-de/coding-standards`
 - JavaScript: `npm update @optimates/coding-standards`
 
 ## What cannot be checked automatically

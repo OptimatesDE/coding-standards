@@ -1,5 +1,5 @@
 {
-    "name": "optimates/coding-standards",
+    "name": "optimates-de/coding-standards",
     "description": "Shared coding rules of Optimates GmbH: AI guidelines for Laravel Boost and a shared Pint configuration.",
     "type": "library",
     "license": "MIT",
