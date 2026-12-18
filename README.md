@@ -18,6 +18,7 @@ The full text with examples: [`resources/boost/guidelines/core.md`](resources/bo
 | `resources/boost/guidelines/core.md` | Rules for AI assistants (Claude Code and others), the single source |
 | `pint.json` | Shared Laravel Pint configuration |
 | `eslint/index.js` | ESLint configuration: identifiers and comments must be English |
+| `eslint/css.js` | ESLint configuration for CSS: comments, selectors and custom properties must be English |
 | `prettier/index.js` | Shared Prettier configuration for JavaScript, TypeScript, CSS, JSON and Markdown |
 | `.editorconfig` | Editor defaults (indentation, line endings); copy it into the project root |
 | `dictionaries/terms.txt` | Terms allowed in every project although they are not English words |
@@ -75,14 +76,19 @@ Works for Astro, React, Vue and plain Node projects. Requires ESLint 9 or newer.
 2. **Check that code is English.** Create or extend `eslint.config.js`:
 
     ```js
-    import { englishCode } from '@optimates-de/coding-standards/eslint';
+    import { englishCode, englishCss } from '@optimates-de/coding-standards/eslint';
+
+    const words = ['acme'];
 
     export default [
-        englishCode({ words: ['acme'] }),
+        { files: ['**/*.{js,mjs,ts,tsx,vue,astro}'], ...englishCode({ words }) },
+        englishCss({ words }),
     ];
     ```
 
     `words` takes project terms that are not English words (customer names, internal systems). Identifiers and comments are checked. Quoted strings, template strings and JSX text are not checked, so they may be German. TypeScript, Astro or Vue projects additionally need the matching ESLint parser.
+
+    `englishCss` checks all `*.css` files: comments, class and id selectors, custom properties. It understands Tailwind 4 (`@apply`, `@theme`, `@custom-variant`). Restrict `englishCode` to script files as above, so it does not run on CSS.
 
 3. **Format with the shared Prettier configuration.** Add this to `package.json`:
 

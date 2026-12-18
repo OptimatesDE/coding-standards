@@ -1,0 +1,4 @@
+/* Sprechblase unten rechts. (German on purpose: this fixture must fail.) */
+.sprechblase {
+    color: red;
+}

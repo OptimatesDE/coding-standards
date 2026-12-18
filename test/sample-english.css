@@ -1,0 +1,10 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+/* Speech bubble in the bottom right corner. */
+.speech-bubble {
+    --bubble-offset: calc(var(--radius) - 4px);
+    font-family: 'PolySans', sans-serif;
+    @apply rounded-lg;
+}
