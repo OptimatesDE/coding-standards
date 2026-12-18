@@ -13,6 +13,7 @@ These rules apply to every project that includes this package, in every language
 // Wrong
 const istWeiterleitung = ziel !== null;
 function alleTermineFest(termine: Termin[]) {}
+const beschriftung = 'Select date';
 
 // Right
 const isRedirect = target !== null;
