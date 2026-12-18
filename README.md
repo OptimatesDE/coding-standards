@@ -9,6 +9,8 @@ Two rules are at the core:
 
 The full text with examples: [`resources/boost/guidelines/core.md`](resources/boost/guidelines/core.md).
 
+**Jump to:** [Setup for PHP projects](#setup-php-projects-laravel) · [Setup for JavaScript and TypeScript projects](#setup-javascript-and-typescript-projects) · [Updating](#updating)
+
 ## Contents
 
 | File | Purpose |
@@ -20,71 +22,98 @@ The full text with examples: [`resources/boost/guidelines/core.md`](resources/bo
 | `.editorconfig` | Editor defaults (indentation, line endings); copy it into the project root |
 | `dictionaries/terms.txt` | Terms allowed in every project although they are not English words |
 
-## Laravel projects
+## Setup: PHP projects (Laravel)
 
-```bash
-composer config repositories.optimates-coding-standards vcs https://github.com/OptimatesDE/coding-standards
-composer require --dev optimates/coding-standards:dev-main
-php artisan boost:update
-```
+Requires [Laravel Boost](https://laravel.com/docs/boost) for the AI rules and Laravel Pint for formatting.
 
-[Laravel Boost](https://laravel.com/docs/boost) copies the rules from `resources/boost/guidelines/` into the project's rule files. To keep them current:
+1. **Add the repository and install the package.**
 
-```json
-"scripts": {
-    "post-update-cmd": ["@php artisan boost:update --ansi"]
-}
-```
+    ```bash
+    composer config repositories.optimates-coding-standards vcs https://github.com/OptimatesDE/coding-standards
+    composer require --dev optimates/coding-standards:dev-main
+    ```
 
-Pint with the shared configuration:
+2. **Load the rules for AI assistants.** Boost copies them from `resources/boost/guidelines/` into the project's rule files (`CLAUDE.md`, `AGENTS.md`).
 
-```bash
-vendor/bin/pint --config vendor/optimates/coding-standards/pint.json
-```
+    ```bash
+    php artisan boost:update
+    ```
 
-## JavaScript and TypeScript projects
+3. **Keep the rules current.** Add this to `composer.json`, so every `composer update` refreshes them:
 
-```bash
-npm install --save-dev github:OptimatesDE/coding-standards eslint
-```
+    ```json
+    "scripts": {
+        "post-update-cmd": ["@php artisan boost:update --ansi"]
+    }
+    ```
 
-`eslint.config.js`:
+4. **Format with the shared Pint configuration.** Delete the project's own `pint.json` and run Pint with the shared file, locally and in CI:
 
-```js
-import { englishCode } from '@optimates/coding-standards/eslint';
+    ```bash
+    vendor/bin/pint --config vendor/optimates/coding-standards/pint.json
+    ```
 
-export default [
-    englishCode({ words: ['acme'] }),
-];
-```
+5. **Copy the EditorConfig.**
 
-`words` takes project terms that are not English words (customer names, internal systems). Identifiers and comments are checked. Quoted strings, template strings and JSX text are not checked, so they may be German.
+    ```bash
+    cp vendor/optimates/coding-standards/.editorconfig .editorconfig
+    ```
 
-TypeScript, Astro or Vue projects additionally need the matching ESLint parser.
+6. **Frontend code in the same project** (React, Vue, TypeScript): continue with the JavaScript setup below.
 
-### Formatting with Prettier
+## Setup: JavaScript and TypeScript projects
 
-```bash
-npm install --save-dev prettier
-```
+Works for Astro, React, Vue and plain Node projects. Requires ESLint 9 or newer.
 
-`package.json`:
+1. **Install the package.**
 
-```json
-"prettier": "@optimates/coding-standards/prettier"
-```
+    ```bash
+    npm install --save-dev github:OptimatesDE/coding-standards eslint prettier
+    ```
 
-Then `npx prettier --check .` in CI and `npx prettier --write .` locally. Astro projects additionally need `prettier-plugin-astro`. A project may override single options, for example a different `tabWidth`, in its own `prettier.config.js` that spreads the shared configuration.
+2. **Check that code is English.** Create or extend `eslint.config.js`:
 
-### EditorConfig
+    ```js
+    import { englishCode } from '@optimates/coding-standards/eslint';
 
-EditorConfig cannot load a file from a package. Copy `.editorconfig` from this repository into the project root.
+    export default [
+        englishCode({ words: ['acme'] }),
+    ];
+    ```
 
-To include the rules for Claude Code, add this to the project's `CLAUDE.md`:
+    `words` takes project terms that are not English words (customer names, internal systems). Identifiers and comments are checked. Quoted strings, template strings and JSX text are not checked, so they may be German. TypeScript, Astro or Vue projects additionally need the matching ESLint parser.
 
-```md
-@node_modules/@optimates/coding-standards/resources/boost/guidelines/core.md
-```
+3. **Format with the shared Prettier configuration.** Add this to `package.json`:
+
+    ```json
+    "prettier": "@optimates/coding-standards/prettier"
+    ```
+
+    Astro projects additionally need `prettier-plugin-astro`. To override single options, create a `prettier.config.js` that spreads the shared configuration instead.
+
+4. **Load the rules for AI assistants.** Add this line to the project's `CLAUDE.md`:
+
+    ```md
+    @node_modules/@optimates/coding-standards/resources/boost/guidelines/core.md
+    ```
+
+5. **Copy the EditorConfig.**
+
+    ```bash
+    cp node_modules/@optimates/coding-standards/.editorconfig .editorconfig
+    ```
+
+6. **Run both checks in CI.**
+
+    ```bash
+    npx eslint .
+    npx prettier --check .
+    ```
+
+## Updating
+
+- PHP: `composer update optimates/coding-standards`
+- JavaScript: `npm update @optimates/coding-standards`
 
 ## What cannot be checked automatically
 
@@ -92,7 +121,9 @@ No linter can tell whether a comment merely narrates the code. That is left to t
 
 ## Status
 
-First draft. The ESLint rule is tested against the samples in `test/` (`npm test`). The Prettier configuration loads and formats, but no project uses it yet; adopting it means one large formatting commit per project. Not yet tried in a project: the pickup by Laravel Boost and installing from this repository via Composer and npm.
+- Verified: the JavaScript setup, steps 1 to 3, in an empty project (install from GitHub, ESLint rule, Prettier).
+- Not yet verified: the PHP setup, in particular whether Laravel Boost picks up the rules file as Markdown.
+- No project uses the Prettier configuration yet; adopting it means one large formatting commit per project.
 
 ## License
 
