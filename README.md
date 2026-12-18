@@ -93,3 +93,7 @@ No linter can tell whether a comment merely narrates the code. That is left to t
 ## Status
 
 First draft. The ESLint rule is tested against the samples in `test/` (`npm test`). The Prettier configuration loads and formats, but no project uses it yet; adopting it means one large formatting commit per project. Not yet tried in a project: the pickup by Laravel Boost and installing from this repository via Composer and npm.
+
+## License
+
+[MIT](LICENSE)
